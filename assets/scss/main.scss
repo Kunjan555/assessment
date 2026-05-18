@@ -1,0 +1,35 @@
+// =========================================
+// MAIN STYLESHEET
+// FlightFinder Application
+// =========================================
+
+// ── 1. Abstracts ──
+// Variables, mixins, functions (no output)
+@import 'abstracts/variables';
+@import 'abstracts/mixins';
+
+// ── 2. Base ──
+// Reset, typography, utilities
+@import 'base/reset';
+@import 'base/typography';
+@import 'base/utilities';
+
+// ── 3. Components ──
+// Atomic UI components (buttons, forms, cards, etc.)
+@import 'components/buttons';
+@import 'components/forms';
+@import 'components/navbar';
+@import 'components/cards';
+@import 'components/filters';
+
+// ── 4. Molecules ──
+// Complex composite components
+@import 'molecules/flight-card';
+@import 'molecules/search-form';
+@import 'molecules/passenger-picker';
+
+// ── 5. Layout ──
+// Page-level layout components
+@import 'layout/hero';
+@import 'layout/summary-bar';
+@import 'layout/grid';

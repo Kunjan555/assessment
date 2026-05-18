@@ -1,0 +1,87 @@
+// =========================================
+// GRID
+// Results page grid layout
+// =========================================
+
+.ff-results-layout {
+  padding: $ff-space-4 0 $ff-space-20 0;
+  margin-top: 60px; // Navbar + summary bar
+
+  @include ff-respond-to('lg') {
+    padding: $ff-space-6 0 $ff-space-20 0;
+  }
+}
+
+.ff-results-grid {
+  display: grid;
+  gap: $ff-space-4;
+
+  // Mobile: stacked
+  grid-template-columns: 1fr;
+
+  // Desktop: sidebar + content
+  @include ff-respond-to('lg') {
+    grid-template-columns: 280px 1fr;
+    gap: $ff-space-6;
+  }
+
+  @include ff-respond-to('xl') {
+    grid-template-columns: 320px 1fr;
+  }
+}
+
+.ff-results-sidebar {
+  display: none;
+
+  @include ff-respond-to('lg') {
+    display: block;
+  }
+}
+
+.ff-results-content {
+  width: 100%;
+}
+
+// ── Results Header ──
+.ff-results-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $ff-space-4;
+  flex-wrap: wrap;
+  gap: $ff-space-3;
+}
+
+.ff-results-count {
+  color: $ff-muted;
+  font-size: $ff-font-size-base;
+  font-weight: $ff-font-weight-medium;
+}
+
+.ff-sort-select {
+  padding: $ff-space-2 $ff-space-4;
+  border: 1.5px solid $ff-border;
+  border-radius: $ff-radius;
+  background: $ff-card;
+  font-family: $ff-font-family;
+  font-size: $ff-font-size-sm;
+  color: $ff-fg;
+  cursor: pointer;
+  outline: none;
+  transition: border-color $ff-transition-fast $ff-transition-ease;
+
+  &:focus {
+    border-color: $ff-primary;
+  }
+
+  &:focus-visible {
+    @include ff-focus-ring-inset;
+  }
+}
+
+// ── Flight List ──
+.ff-flight-list {
+  display: flex;
+  flex-direction: column;
+  gap: $ff-space-4;
+}

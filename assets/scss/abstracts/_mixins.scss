@@ -1,0 +1,173 @@
+// =========================================
+// MIXINS
+// Reusable style patterns
+// =========================================
+
+// ── Focus Ring (Accessibility) ──
+@mixin ff-focus-ring {
+  outline: $ff-focus-outline-width solid $ff-focus-outline-color;
+  outline-offset: $ff-focus-outline-offset;
+
+  &:focus-visible {
+    outline: $ff-focus-outline-width solid $ff-focus-outline-color;
+    outline-offset: $ff-focus-outline-offset;
+  }
+}
+
+@mixin ff-focus-ring-inset {
+  border-color: $ff-primary;
+  box-shadow: 0 0 0 3px rgba($ff-primary, 0.12);
+  outline: none;
+}
+
+// ── Card ──
+@mixin ff-card {
+  background: $ff-card;
+  border-radius: $ff-card-border-radius;
+  box-shadow: $ff-card-shadow;
+  border: 1px solid transparent;
+  transition: box-shadow $ff-transition-base $ff-transition-ease,
+              border-color $ff-transition-base $ff-transition-ease;
+}
+
+// ── Field Base ──
+@mixin ff-field-base {
+  width: 100%;
+  height: $ff-input-height;
+  border: $ff-input-border-width solid $ff-input-border-color;
+  border-radius: $ff-radius;
+  background: $ff-card;
+  font-family: $ff-font-family;
+  font-size: $ff-font-size-base;
+  color: $ff-fg;
+  padding: 0 $ff-input-padding-x 0 $ff-input-padding-left;
+  outline: none;
+  transition: border-color $ff-transition-fast $ff-transition-ease,
+              box-shadow $ff-transition-fast $ff-transition-ease;
+
+  &:focus {
+    @include ff-focus-ring-inset;
+  }
+
+  &::placeholder {
+    color: $ff-muted;
+    opacity: 0.6;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: lighten($ff-bg, 2%);
+  }
+}
+
+// ── Responsive Breakpoints ──
+@mixin ff-respond-to($breakpoint) {
+  @if $breakpoint == 'sm' {
+    @media (min-width: $ff-breakpoint-sm) { @content; }
+  } @else if $breakpoint == 'md' {
+    @media (min-width: $ff-breakpoint-md) { @content; }
+  } @else if $breakpoint == 'lg' {
+    @media (min-width: $ff-breakpoint-lg) { @content; }
+  } @else if $breakpoint == 'xl' {
+    @media (min-width: $ff-breakpoint-xl) { @content; }
+  } @else if $breakpoint == 'xxl' {
+    @media (min-width: $ff-breakpoint-xxl) { @content; }
+  }
+}
+
+// ── Truncate Text ──
+@mixin ff-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// ── Visually Hidden (Accessible) ──
+@mixin ff-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+// ── Clear Fix ──
+@mixin ff-clearfix {
+  &::after {
+    content: '';
+    display: table;
+    clear: both;
+  }
+}
+
+// ── Flexbox Center ──
+@mixin ff-flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// ── Absolute Cover ──
+@mixin ff-absolute-cover {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+// ── Hover Effect ──
+@mixin ff-hover-lift {
+  transition: transform $ff-transition-base $ff-transition-ease,
+              box-shadow $ff-transition-base $ff-transition-ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $ff-shadow-lg;
+  }
+}
+
+// ── Scrollbar Styling ──
+@mixin ff-scrollbar($width: 8px, $thumb-color: $ff-border, $track-color: transparent) {
+  &::-webkit-scrollbar {
+    width: $width;
+    height: $width;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: $track-color;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: $thumb-color;
+    border-radius: $ff-radius-full;
+
+    &:hover {
+      background: darken($thumb-color, 10%);
+    }
+  }
+}
+
+// ── Gradient Background ──
+@mixin ff-gradient-bg($start, $end, $angle: 140deg) {
+  background: linear-gradient($angle, $start 0%, $end 100%);
+}
+
+// ── Button Reset ──
+@mixin ff-button-reset {
+  border: none;
+  background: none;
+  padding: 0;
+  font-family: inherit;
+  cursor: pointer;
+  outline: none;
+
+  &:focus-visible {
+    @include ff-focus-ring;
+  }
+}

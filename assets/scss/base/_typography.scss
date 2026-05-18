@@ -1,0 +1,55 @@
+// =========================================
+// TYPOGRAPHY
+// Text styles and utilities
+// =========================================
+
+// ── Font Loading ──
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+// ── Text Utilities ──
+.ff-text {
+  &-xs { font-size: $ff-font-size-xs; }
+  &-sm { font-size: $ff-font-size-sm; }
+  &-base { font-size: $ff-font-size-base; }
+  &-md { font-size: $ff-font-size-md; }
+  &-lg { font-size: $ff-font-size-lg; }
+  &-xl { font-size: $ff-font-size-xl; }
+  &-2xl { font-size: $ff-font-size-2xl; }
+  &-3xl { font-size: $ff-font-size-3xl; }
+  &-4xl { font-size: $ff-font-size-4xl; }
+
+  &-normal { font-weight: $ff-font-weight-normal; }
+  &-medium { font-weight: $ff-font-weight-medium; }
+  &-semibold { font-weight: $ff-font-weight-semibold; }
+  &-bold { font-weight: $ff-font-weight-bold; }
+
+  &-left { text-align: left; }
+  &-center { text-align: center; }
+  &-right { text-align: right; }
+
+  &-muted { color: $ff-muted; }
+  &-primary { color: $ff-primary; }
+  &-success { color: $ff-success; }
+  &-warning { color: $ff-warning; }
+  &-danger { color: $ff-danger; }
+
+  &-uppercase { text-transform: uppercase; }
+  &-lowercase { text-transform: lowercase; }
+  &-capitalize { text-transform: capitalize; }
+
+  &-truncate { @include ff-truncate; }
+}
+
+// ── Line Height ──
+.ff-leading {
+  &-tight { line-height: $ff-line-height-tight; }
+  &-normal { line-height: $ff-line-height-normal; }
+  &-relaxed { line-height: $ff-line-height-relaxed; }
+}
+
+// ── Letter Spacing ──
+.ff-tracking {
+  &-tight { letter-spacing: -0.025em; }
+  &-normal { letter-spacing: 0; }
+  &-wide { letter-spacing: 0.05em; }
+}

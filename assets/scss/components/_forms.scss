@@ -1,0 +1,252 @@
+// =========================================
+// FORMS
+// Form elements and field components
+// =========================================
+
+// ── Field Wrapper ──
+.ff-field {
+  display: flex;
+  flex-direction: column;
+  gap: $ff-space-2;
+
+  &__label {
+    font-size: $ff-font-size-xs;
+    font-weight: $ff-font-weight-semibold;
+    color: $ff-muted;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0;
+
+    // Required indicator
+    &--required::after {
+      content: '*';
+      color: $ff-danger;
+      margin-left: $ff-space-1;
+    }
+  }
+
+  &__wrap {
+    position: relative;
+    width: 100%;
+  }
+
+  &__icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: $ff-muted;
+    pointer-events: none;
+    width: 18px;
+    height: 18px;
+    z-index: 2;
+
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  &__error {
+    font-size: $ff-font-size-sm;
+    color: $ff-danger;
+    margin-top: $ff-space-1;
+  }
+
+  &__hint {
+    font-size: $ff-font-size-sm;
+    color: $ff-muted;
+    margin-top: $ff-space-1;
+  }
+}
+
+// ── Input ──
+.ff-input {
+  @include ff-field-base;
+
+  &--error {
+    border-color: $ff-danger;
+
+    &:focus {
+      border-color: $ff-danger;
+      box-shadow: 0 0 0 3px rgba($ff-danger, 0.12);
+    }
+  }
+
+  &--success {
+    border-color: $ff-success;
+
+    &:focus {
+      border-color: $ff-success;
+      box-shadow: 0 0 0 3px rgba($ff-success, 0.12);
+    }
+  }
+}
+
+// ── Select ──
+.ff-select {
+  @include ff-field-base;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235c6873' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right $ff-input-padding-x center;
+  padding-right: 2.5rem;
+
+  &:focus {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230066cc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  }
+}
+
+// ── Textarea ──
+.ff-textarea {
+  @include ff-field-base;
+  height: auto;
+  min-height: 120px;
+  padding: $ff-space-3 $ff-input-padding-x;
+  resize: vertical;
+  line-height: $ff-line-height-relaxed;
+}
+
+// ── Checkbox ──
+.ff-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: $ff-space-2;
+  cursor: pointer;
+  user-select: none;
+
+  input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: $ff-primary;
+    margin: 0;
+    flex-shrink: 0;
+
+    &:focus-visible {
+      @include ff-focus-ring;
+      border-radius: $ff-radius-sm;
+    }
+  }
+
+  &__label {
+    font-size: $ff-font-size-base;
+    color: $ff-fg;
+    cursor: pointer;
+  }
+
+  &:hover {
+    color: $ff-primary;
+  }
+}
+
+// ── Radio ──
+.ff-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: $ff-space-2;
+  cursor: pointer;
+  user-select: none;
+
+  input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: $ff-primary;
+    margin: 0;
+    flex-shrink: 0;
+
+    &:focus-visible {
+      @include ff-focus-ring;
+      border-radius: $ff-radius-full;
+    }
+  }
+
+  &__label {
+    font-size: $ff-font-size-base;
+    color: $ff-fg;
+    cursor: pointer;
+  }
+
+  &:hover {
+    color: $ff-primary;
+  }
+}
+
+// ── Switch/Toggle ──
+.ff-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: $ff-space-3;
+  cursor: pointer;
+  user-select: none;
+
+  input[type="checkbox"] {
+    @include ff-visually-hidden;
+  }
+
+  &__slider {
+    position: relative;
+    width: 48px;
+    height: 26px;
+    background: $ff-border;
+    border-radius: $ff-radius-full;
+    transition: background-color $ff-transition-base $ff-transition-ease;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      background: white;
+      border-radius: $ff-radius-full;
+      transition: transform $ff-transition-base $ff-transition-ease;
+      box-shadow: $ff-shadow-sm;
+    }
+  }
+
+  input[type="checkbox"]:checked ~ &__slider {
+    background: $ff-primary;
+
+    &::before {
+      transform: translateX(22px);
+    }
+  }
+
+  input[type="checkbox"]:focus-visible ~ &__slider {
+    @include ff-focus-ring;
+  }
+
+  &__label {
+    font-size: $ff-font-size-base;
+    color: $ff-fg;
+    cursor: pointer;
+  }
+}
+
+// ── Form Row ──
+.ff-form-row {
+  display: grid;
+  gap: $ff-space-4;
+
+  @include ff-respond-to('sm') {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  &--3 {
+    @include ff-respond-to('md') {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  &--4 {
+    @include ff-respond-to('lg') {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+}

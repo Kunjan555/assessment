@@ -1,0 +1,164 @@
+// =========================================
+// FILTERS
+// Filter sidebar component
+// =========================================
+
+.ff-filters {
+  background: $ff-card;
+  border: 1px solid $ff-border;
+  border-radius: $ff-radius-lg;
+  padding: $ff-space-5;
+  position: sticky;
+  top: 130px; // Below navbar + summary bar
+  max-height: calc(100vh - 150px);
+  overflow-y: auto;
+  @include ff-scrollbar;
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $ff-space-4;
+  }
+
+  &__title {
+    font-size: $ff-font-size-lg;
+    font-weight: $ff-font-weight-semibold;
+    color: $ff-fg;
+    margin: 0;
+  }
+
+  &__clear {
+    @include ff-button-reset;
+    color: $ff-primary;
+    font-size: $ff-font-size-sm;
+    font-weight: $ff-font-weight-medium;
+
+    &:hover {
+      color: $ff-primary-dark;
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      @include ff-focus-ring;
+      border-radius: $ff-radius-sm;
+    }
+  }
+
+  &__section {
+    padding: $ff-space-4 0;
+    border-top: 1px solid $ff-border;
+
+    &:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+  }
+
+  &__section-title {
+    font-size: $ff-font-size-xs;
+    font-weight: $ff-font-weight-semibold;
+    color: $ff-muted;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: $ff-space-3;
+  }
+
+  &__option {
+    display: flex;
+    align-items: center;
+    gap: $ff-space-2;
+    padding: $ff-space-1 0;
+    cursor: pointer;
+    transition: color $ff-transition-fast $ff-transition-ease;
+
+    &:hover {
+      color: $ff-primary;
+    }
+
+    input[type="checkbox"],
+    input[type="radio"] {
+      width: 16px;
+      height: 16px;
+      accent-color: $ff-primary;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin: 0;
+
+      &:focus-visible {
+        @include ff-focus-ring;
+        border-radius: $ff-radius-sm;
+      }
+    }
+  }
+
+  &__option-label {
+    font-size: $ff-font-size-base;
+    flex: 1;
+    cursor: pointer;
+  }
+
+  &__option-count {
+    font-size: $ff-font-size-sm;
+    color: $ff-muted;
+    font-weight: $ff-font-weight-medium;
+  }
+}
+
+// ── Price Range ──
+.ff-price-range {
+  width: 100%;
+  accent-color: $ff-primary;
+  margin: $ff-space-2 0;
+  cursor: pointer;
+
+  &:focus-visible {
+    @include ff-focus-ring;
+  }
+}
+
+.ff-price-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: $ff-font-size-sm;
+  color: $ff-muted;
+  margin-top: $ff-space-1;
+}
+
+// ── Mobile Filter Offcanvas ──
+.ff-offcanvas-filter {
+  .offcanvas-header {
+    border-bottom: 1px solid $ff-border;
+    padding: $ff-space-4;
+  }
+
+  .offcanvas-title {
+    font-weight: $ff-font-weight-semibold;
+    font-size: $ff-font-size-lg;
+  }
+
+  .offcanvas-body {
+    @include ff-scrollbar;
+  }
+
+  .offcanvas-footer {
+    padding: $ff-space-4;
+    border-top: 1px solid $ff-border;
+    position: sticky;
+    bottom: 0;
+    background: $ff-card;
+    z-index: 1;
+  }
+}
+
+// ── Filter Button (Mobile trigger) ──
+.ff-filter-trigger {
+  @extend .ff-btn;
+  @extend .ff-btn--outline;
+  @extend .ff-btn--sm;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+}

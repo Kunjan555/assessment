@@ -1,0 +1,184 @@
+// =========================================
+// UTILITIES
+// Helper classes
+// =========================================
+
+// ── Display ──
+.ff-hidden { display: none !important; }
+.ff-block { display: block; }
+.ff-inline-block { display: inline-block; }
+.ff-flex { display: flex; }
+.ff-inline-flex { display: inline-flex; }
+.ff-grid { display: grid; }
+
+// ── Visually Hidden (Accessible) ──
+.ff-sr-only {
+  @include ff-visually-hidden;
+}
+
+// ── Flex Utilities ──
+.ff-flex-center {
+  @include ff-flex-center;
+}
+
+.ff-flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ff-flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.ff-flex-wrap {
+  flex-wrap: wrap;
+}
+
+.ff-flex-1 {
+  flex: 1;
+}
+
+.ff-items-center {
+  align-items: center;
+}
+
+.ff-items-start {
+  align-items: flex-start;
+}
+
+.ff-items-end {
+  align-items: flex-end;
+}
+
+.ff-justify-center {
+  justify-content: center;
+}
+
+.ff-justify-between {
+  justify-content: space-between;
+}
+
+.ff-justify-end {
+  justify-content: flex-end;
+}
+
+// ── Spacing ──
+.ff-gap {
+  &-1 { gap: $ff-space-1; }
+  &-2 { gap: $ff-space-2; }
+  &-3 { gap: $ff-space-3; }
+  &-4 { gap: $ff-space-4; }
+  &-5 { gap: $ff-space-5; }
+  &-6 { gap: $ff-space-6; }
+  &-8 { gap: $ff-space-8; }
+}
+
+// ── Margin ──
+.ff-m {
+  &-0 { margin: 0; }
+  &-auto { margin: auto; }
+  &t-2 { margin-top: $ff-space-2; }
+  &t-4 { margin-top: $ff-space-4; }
+  &t-6 { margin-top: $ff-space-6; }
+  &b-2 { margin-bottom: $ff-space-2; }
+  &b-4 { margin-bottom: $ff-space-4; }
+  &b-6 { margin-bottom: $ff-space-6; }
+}
+
+// ── Padding ──
+.ff-p {
+  &-0 { padding: 0; }
+  &-2 { padding: $ff-space-2; }
+  &-4 { padding: $ff-space-4; }
+  &-6 { padding: $ff-space-6; }
+  &-8 { padding: $ff-space-8; }
+}
+
+// ── Width ──
+.ff-w {
+  &-full { width: 100%; }
+  &-auto { width: auto; }
+}
+
+// ── Position ──
+.ff-relative { position: relative; }
+.ff-absolute { position: absolute; }
+.ff-fixed { position: fixed; }
+.ff-sticky { position: sticky; }
+
+// ── Border ──
+.ff-border {
+  border: 1px solid $ff-border;
+
+  &-t { border-top: 1px solid $ff-border; }
+  &-r { border-right: 1px solid $ff-border; }
+  &-b { border-bottom: 1px solid $ff-border; }
+  &-l { border-left: 1px solid $ff-border; }
+  &-0 { border: none; }
+}
+
+// ── Border Radius ──
+.ff-rounded {
+  &-sm { border-radius: $ff-radius-sm; }
+  &-base { border-radius: $ff-radius; }
+  &-lg { border-radius: $ff-radius-lg; }
+  &-xl { border-radius: $ff-radius-xl; }
+  &-full { border-radius: $ff-radius-full; }
+}
+
+// ── Shadow ──
+.ff-shadow {
+  &-sm { box-shadow: $ff-shadow-sm; }
+  &-base { box-shadow: $ff-shadow; }
+  &-lg { box-shadow: $ff-shadow-lg; }
+  &-xl { box-shadow: $ff-shadow-xl; }
+  &-none { box-shadow: none; }
+}
+
+// ── Overflow ──
+.ff-overflow {
+  &-hidden { overflow: hidden; }
+  &-auto { overflow: auto; }
+  &-scroll { overflow: scroll; }
+}
+
+// ── Cursor ──
+.ff-cursor {
+  &-pointer { cursor: pointer; }
+  &-not-allowed { cursor: not-allowed; }
+  &-default { cursor: default; }
+}
+
+// ── Transition ──
+.ff-transition {
+  transition: all $ff-transition-base $ff-transition-ease;
+}
+
+// ── Opacity ──
+.ff-opacity {
+  &-0 { opacity: 0; }
+  &-50 { opacity: 0.5; }
+  &-100 { opacity: 1; }
+}
+
+// ── Z-index ──
+.ff-z {
+  &-dropdown { z-index: $ff-z-dropdown; }
+  &-sticky { z-index: $ff-z-sticky; }
+  &-fixed { z-index: $ff-z-fixed; }
+  &-modal { z-index: $ff-z-modal; }
+}
+
+// ── Container ──
+.ff-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 $ff-space-4;
+
+  @include ff-respond-to('lg') {
+    padding: 0 $ff-space-6;
+  }
+}

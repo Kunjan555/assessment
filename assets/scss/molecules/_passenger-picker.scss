@@ -1,0 +1,162 @@
+// =========================================
+// PASSENGER PICKER
+// Dropdown passenger selector molecule
+// =========================================
+
+.ff-pax-trigger {
+  @include ff-field-base;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+
+  &.open {
+    @include ff-focus-ring-inset;
+  }
+
+  svg {
+    width: 16px;
+    height: 16px;
+    color: $ff-muted;
+    transition: transform $ff-transition-fast $ff-transition-ease;
+  }
+
+  &.open svg {
+    transform: rotate(180deg);
+  }
+}
+
+.ff-pax-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background: $ff-card;
+  border: 1.5px solid $ff-border;
+  border-radius: $ff-radius-lg;
+  box-shadow: $ff-shadow-lg;
+  padding: $ff-space-4;
+  z-index: $ff-z-popover;
+  display: none;
+
+  &.show {
+    display: block;
+    animation: fadeInDown $ff-transition-base $ff-transition-ease;
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ff-pax-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $ff-space-2 0;
+  border-bottom: 1px solid $ff-border;
+
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  &__name {
+    font-weight: $ff-font-weight-medium;
+    font-size: $ff-font-size-base;
+    color: $ff-fg;
+  }
+
+  &__sub {
+    font-size: $ff-font-size-sm;
+    color: $ff-muted;
+    margin-top: $ff-space-1;
+  }
+
+  &__controls {
+    display: flex;
+    align-items: center;
+    gap: $ff-space-4;
+  }
+}
+
+// ── Stepper Buttons ──
+.ff-stepper-btn {
+  @include ff-button-reset;
+  @include ff-flex-center;
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid $ff-border;
+  border-radius: $ff-radius-full;
+  background: transparent;
+  font-size: $ff-font-size-lg;
+  font-weight: $ff-font-weight-medium;
+  color: $ff-fg;
+  line-height: 1;
+  transition: all $ff-transition-fast $ff-transition-ease;
+
+  &:hover:not(:disabled) {
+    border-color: $ff-primary;
+    background: $ff-primary-light;
+    color: $ff-primary;
+  }
+
+  &:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    @include ff-focus-ring;
+  }
+}
+
+.ff-stepper-val {
+  font-weight: $ff-font-weight-semibold;
+  min-width: 20px;
+  text-align: center;
+  font-size: $ff-font-size-base;
+  color: $ff-fg;
+}
+
+// ── Class Pills ──
+.ff-class-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $ff-space-2;
+  margin-top: $ff-space-2;
+}
+
+.ff-class-pill {
+  @include ff-button-reset;
+  padding: $ff-space-1 $ff-space-4;
+  border-radius: 20px;
+  border: 1.5px solid $ff-border;
+  background: transparent;
+  font-size: $ff-font-size-sm;
+  font-weight: $ff-font-weight-medium;
+  color: $ff-muted;
+  transition: all $ff-transition-fast $ff-transition-ease;
+
+  &:hover:not(.active) {
+    border-color: lighten($ff-primary, 20%);
+    color: $ff-primary;
+  }
+
+  &.active {
+    border-color: $ff-primary;
+    background: $ff-primary-light;
+    color: $ff-primary;
+  }
+
+  &:focus-visible {
+    @include ff-focus-ring;
+  }
+}

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FlightFinder - Search results for your flight. Compare prices and choose the best option.">
+  <title>FlightFinder — Search Results</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+
+  <!-- Skip Navigation Link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- ═══════════════════════ NAVBAR ═══════════════════════════ -->
+  <nav class="navbar navbar-expand-md ff-navbar fixed-top" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand" href="index.html" aria-label="FlightFinder Home">
+        <div class="ff-navbar__logo" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21 4 19 4c-2 0-4 1-4 1L8 8.5 4.8 7.1C4.3 6.9 3.8 7 3.4 7.3L1.6 9c-.4.4-.4 1 0 1.4L8 14l-4 4 1 3 3-1 4-6 3.5 6.5c.4.4 1 .4 1.4 0l1.7-1.7c.4-.4.5-.9.2-1.3z"/>
+          </svg>
+        </div>
+        FlightFinder
+      </a>
+
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-md-center gap-1">
+          <li class="nav-item"><a class="nav-link" href="#deals">Deals</a></li>
+          <li class="nav-item"><a class="nav-link" href="#hotels">Hotels</a></li>
+          <li class="nav-item"><a class="nav-link" href="#cars">Cars</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════ SUMMARY BAR ═══════════════════════════ -->
+  <div class="ff-summary-bar">
+    <div class="container">
+      <div class="d-flex align-items-center gap-3">
+        <button class="ff-icon-btn ff-icon-btn--sm" onclick="history.back()" aria-label="Back to search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </button>
+        <div class="flex-grow-1">
+          <div class="ff-summary-bar__route" id="routeDisplay">JFK → LAX</div>
+          <div class="ff-summary-bar__meta" id="metaDisplay">Loading…</div>
+        </div>
+        <!-- Mobile: Filter trigger -->
+        <button class="btn btn-sm btn-outline-secondary d-lg-none d-flex align-items-center gap-2"
+                data-bs-toggle="offcanvas" data-bs-target="#filterOffcanvas" aria-label="Open filters">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/>
+            <line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/>
+            <line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>
+          </svg>
+          Filters
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════ MAIN CONTENT ═══════════════════════════ -->
+  <main id="main-content" role="main" class="ff-results-layout">
+    <div class="container">
+      <div class="ff-results-grid">
+
+        <!-- ─────── SIDEBAR FILTERS (Desktop) ─────── -->
+        <aside class="ff-results-sidebar" aria-label="Flight filters">
+          <div class="ff-filters">
+            <div class="ff-filters__header">
+              <h2 class="ff-filters__title">Filters</h2>
+              <button class="ff-filters__clear" id="clearAllBtn" aria-label="Clear all filters">Clear all</button>
+            </div>
+            <div id="filterSidebar"></div>
+          </div>
+        </aside>
+
+        <!-- ─────── FLIGHT RESULTS ─────── -->
+        <div class="ff-results-content">
+          
+          <!-- Results header -->
+          <div class="ff-results-header">
+            <div class="ff-results-count" id="resultCount" role="status" aria-live="polite">Showing 6 of 6 flights</div>
+            <div>
+              <label for="sortSelect" class="ff-sr-only">Sort flights by</label>
+              <select class="ff-sort-select" id="sortSelect" aria-label="Sort flights">
+                <option value="cheapest">Cheapest first</option>
+                <option value="fastest">Fastest first</option>
+                <option value="earliest">Earliest departure</option>
+                <option value="latest">Latest departure</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Flight list -->
+          <div class="ff-flight-list" id="flightList" role="region" aria-label="Flight search results"></div>
+
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ═══════════════════ MOBILE FILTER OFFCANVAS ════════════ -->
+  <div class="offcanvas offcanvas-bottom ff-offcanvas-filter" tabindex="-1" id="filterOffcanvas" style="height:85vh" aria-labelledby="filterOffcanvasTitle">
+    <div class="offcanvas-header align-items-center justify-content-between">
+      <h2 class="offcanvas-title" id="filterOffcanvasTitle">Filters</h2>
+      <div class="d-flex align-items-center gap-3">
+        <button class="ff-filters__clear" id="clearAllMobileBtn" aria-label="Clear all filters">Clear all</button>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close filters"></button>
+      </div>
+    </div>
+    <div class="offcanvas-body">
+      <div id="filterOffcanvasBody"></div>
+    </div>
+    <div class="offcanvas-footer">
+      <button class="ff-search-btn" data-bs-dismiss="offcanvas" id="applyFiltersBtn">
+        <span id="applyFiltersBtnText">Show results</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <!-- Component Scripts -->
+  <script src="assets/js/components/BaseComponent.js"></script>
+  <script src="assets/js/components/FlightList.js"></script>
+  <script src="assets/js/components/FilterPanel.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/pages/results.js"></script>
+
+</body>
+</html>

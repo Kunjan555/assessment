@@ -1,0 +1,129 @@
+// =========================================
+// CARDS
+// Card container components
+// =========================================
+
+.ff-card {
+  @include ff-card;
+  padding: $ff-card-padding;
+
+  @include ff-respond-to('sm') {
+    padding: $ff-space-6;
+  }
+
+  @include ff-respond-to('md') {
+    padding: $ff-card-padding-md;
+  }
+
+  &:hover {
+    box-shadow: $ff-shadow-lg;
+  }
+
+  &--no-padding {
+    padding: 0;
+  }
+
+  &--interactive {
+    cursor: pointer;
+
+    &:hover {
+      border-color: $ff-primary;
+      transform: translateY(-2px);
+    }
+
+    &:focus-visible {
+      @include ff-focus-ring;
+    }
+  }
+
+  &--flat {
+    box-shadow: none;
+    border: 1px solid $ff-border;
+  }
+
+  &__header {
+    padding-bottom: $ff-space-4;
+    border-bottom: 1px solid $ff-border;
+    margin-bottom: $ff-space-4;
+  }
+
+  &__title {
+    font-size: $ff-font-size-xl;
+    font-weight: $ff-font-weight-semibold;
+    color: $ff-fg;
+    margin: 0;
+  }
+
+  &__subtitle {
+    font-size: $ff-font-size-sm;
+    color: $ff-muted;
+    margin: $ff-space-1 0 0 0;
+  }
+
+  &__body {
+    padding: 0;
+  }
+
+  &__footer {
+    padding-top: $ff-space-4;
+    border-top: 1px solid $ff-border;
+    margin-top: $ff-space-4;
+  }
+}
+
+// ── Stats Card ──
+.ff-stat-card {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: $ff-radius-lg;
+  padding: $ff-space-6 $ff-space-4;
+  text-align: center;
+  transition: transform $ff-transition-base $ff-transition-ease,
+              box-shadow $ff-transition-base $ff-transition-ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $ff-shadow;
+  }
+
+  &__number {
+    font-size: $ff-font-size-3xl;
+    font-weight: $ff-font-weight-semibold;
+    color: $ff-primary;
+    line-height: 1;
+    margin-bottom: $ff-space-2;
+  }
+
+  &__label {
+    font-size: $ff-font-size-sm;
+    color: $ff-muted;
+    font-weight: $ff-font-weight-medium;
+  }
+}
+
+// ── Empty State Card ──
+.ff-empty-state {
+  text-align: center;
+  padding: $ff-space-16 $ff-space-4;
+  color: $ff-muted;
+
+  &__icon {
+    font-size: $ff-font-size-4xl;
+    margin-bottom: $ff-space-4;
+    opacity: 0.6;
+  }
+
+  &__title {
+    font-size: $ff-font-size-xl;
+    font-weight: $ff-font-weight-semibold;
+    color: $ff-fg;
+    margin-bottom: $ff-space-2;
+  }
+
+  &__text {
+    font-size: $ff-font-size-base;
+    color: $ff-muted;
+    margin-bottom: $ff-space-6;
+  }
+}

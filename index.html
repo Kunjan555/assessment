@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FlightFinder - Search and compare flights from hundreds of airlines. Find the best price for your next trip.">
+  <title>FlightFinder — Search Flights</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+
+  <!-- Skip Navigation Link (Accessibility) -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- ═══════════════════════ NAVBAR ═══════════════════════════ -->
+  <nav class="navbar navbar-expand-md ff-navbar fixed-top" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand" href="index.html" aria-label="FlightFinder Home">
+        <div class="ff-navbar__logo" aria-hidden="true">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="#fff" xmlns="http://www.w3.org/2000/svg">
+<path d="M29.6667 32L26.6667 18.3333L32.5 12.5C35 10 35.8333 6.66667 35 5C33.3333 4.16667 30 5 27.5 7.5L21.6667 13.3333L8 10.3333C7.16667 10.1667 6.5 10.5 6.16667 11.1667L5.66667 12C5.33333 12.8333 5.5 13.6667 6.16667 14.1667L15 20L11.6667 25H6.66667L5 26.6667L10 30L13.3333 35L15 33.3333V28.3333L20 25L25.8333 33.8333C26.3333 34.5 27.1667 34.6667 28 34.3333L28.8333 34C29.5 33.5 29.8333 32.8333 29.6667 32Z" stroke="#0066CC" stroke-width="3.33333" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
+        </div>
+        FlightFinder
+      </a>
+
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-md-center gap-1">
+          <li class="nav-item"><a class="nav-link" href="#deals">Deals</a></li>
+          <li class="nav-item"><a class="nav-link" href="#hotels">Hotels</a></li>
+          <li class="nav-item"><a class="nav-link" href="#cars">Cars</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════ HERO ═══════════════════════════ -->
+  <main id="main-content" role="main">
+    <section class="ff-hero" aria-labelledby="hero-title">
+      <div class="container ff-hero__content">
+
+        <!-- Brand header -->
+        <header class="ff-brand">
+          <div class="ff-brand__icon" aria-hidden="true">
+           <svg width="40" height="40" viewBox="0 0 40 40" fill="#fff" xmlns="http://www.w3.org/2000/svg">
+<path d="M29.6667 32L26.6667 18.3333L32.5 12.5C35 10 35.8333 6.66667 35 5C33.3333 4.16667 30 5 27.5 7.5L21.6667 13.3333L8 10.3333C7.16667 10.1667 6.5 10.5 6.16667 11.1667L5.66667 12C5.33333 12.8333 5.5 13.6667 6.16667 14.1667L15 20L11.6667 25H6.66667L5 26.6667L10 30L13.3333 35L15 33.3333V28.3333L20 25L25.8333 33.8333C26.3333 34.5 27.1667 34.6667 28 34.3333L28.8333 34C29.5 33.5 29.8333 32.8333 29.6667 32Z" stroke="#0066CC" stroke-width="3.33333" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
+          </div>
+          <h1 class="ff-brand__title" id="hero-title">FlightFinder</h1>
+          <p class="ff-brand__tagline">Search hundreds of airlines. Find the best price.</p>
+        </header>
+
+        <!-- Search form -->
+        <div class="ff-search-card">
+          <form id="searchForm" aria-label="Flight search form">
+            
+            <!-- Trip type tabs -->
+            <div class="mb-3">
+              <div class="ff-tabs" id="tripTabs" role="tablist" aria-label="Trip type selection"></div>
+            </div>
+
+            <!-- Route row -->
+            <div class="ff-route-row">
+              <!-- From -->
+              <div class="ff-field">
+                <label class="ff-field__label" for="selFrom">From</label>
+                <div class="ff-field__wrap">
+                  <span class="ff-field__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                  </span>
+                  <select class="ff-input ff-select" id="selFrom" required aria-required="true">
+                    <option value="JFK" selected>JFK — New York</option>
+                    <option value="LAX">LAX — Los Angeles</option>
+                    <option value="ORD">ORD — Chicago</option>
+                    <option value="ATL">ATL — Atlanta</option>
+                    <option value="DFW">DFW — Dallas</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Swap -->
+              <button class="ff-swap d-none d-md-block" id="swapBtn" type="button" title="Swap airports" aria-label="Swap departure and arrival airports">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
+              </button>
+
+              <!-- To -->
+              <div class="ff-field">
+                <label class="ff-field__label" for="selTo">To</label>
+                <div class="ff-field__wrap">
+                  <span class="ff-field__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  </span>
+                  <select class="ff-input ff-select" id="selTo" required aria-required="true">
+                    <option value="JFK">JFK — New York</option>
+                    <option value="LAX" selected>LAX — Los Angeles</option>
+                    <option value="ORD">ORD — Chicago</option>
+                    <option value="ATL">ATL — Atlanta</option>
+                    <option value="DFW">DFW — Dallas</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dates + Passengers -->
+            <div class="ff-details-row" id="detailsRow">
+              <!-- Departure -->
+              <div class="ff-field">
+                <label class="ff-field__label" for="depDate">Departure</label>
+                <div class="ff-field__wrap">
+                  <span class="ff-field__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  </span>
+                  <input type="date" class="ff-input" id="depDate" value="2026-05-20" required aria-required="true"/>
+                </div>
+              </div>
+
+              <!-- Return -->
+              <div class="ff-field" id="retCol">
+                <label class="ff-field__label" for="retDate">Return</label>
+                <div class="ff-field__wrap">
+                  <span class="ff-field__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  </span>
+                  <input type="date" class="ff-input" id="retDate" value="2026-05-27"/>
+                </div>
+              </div>
+
+              <!-- Passengers -->
+              <div class="ff-field">
+                <label class="ff-field__label" for="paxTrigger">Passengers & Class</label>
+                <div class="ff-field__wrap position-relative">
+                  <span class="ff-field__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  </span>
+                  <button class="ff-input ff-pax-trigger" id="paxTrigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Select passengers and cabin class">
+                    <span id="paxLabel">1 Passenger · Economy</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                  </button>
+                  <div class="ff-pax-dropdown" id="paxDropdown" role="dialog" aria-label="Passenger and class selection"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Search button -->
+            <button class="ff-search-btn" id="searchBtn" type="submit">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              Search Flights
+            </button>
+          </form>
+        </div>
+
+        <!-- Stats -->
+        <div class="ff-stats-grid">
+          <div class="ff-stat-card">
+            <div class="ff-stat-card__number">500+</div>
+            <div class="ff-stat-card__label">Airlines Worldwide</div>
+          </div>
+          <div class="ff-stat-card">
+            <div class="ff-stat-card__number">1M+</div>
+            <div class="ff-stat-card__label">Happy Travelers</div>
+          </div>
+          <div class="ff-stat-card">
+            <div class="ff-stat-card__number">24/7</div>
+            <div class="ff-stat-card__label">Customer Support</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <!-- Component Scripts -->
+  <script src="assets/js/components/BaseComponent.js"></script>
+  <script src="assets/js/components/TripTypeTabs.js"></script>
+  <script src="assets/js/components/PassengerPicker.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/pages/home.js"></script>
+
+</body>
+</html>

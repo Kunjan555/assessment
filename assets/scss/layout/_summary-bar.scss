@@ -1,0 +1,46 @@
+// =========================================
+// SUMMARY BAR
+// Sticky search summary bar (results page)
+// =========================================
+
+.ff-summary-bar {
+  background: $ff-card;
+  border-bottom: 1px solid $ff-border;
+  position: sticky;
+  top: 57px; // Below navbar
+  z-index: $ff-z-sticky;
+  padding: $ff-space-3 0;
+
+  &__back {
+    @extend .ff-icon-btn;
+    @extend .ff-icon-btn--sm;
+    flex-shrink: 0;
+
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  &__route {
+    font-size: $ff-font-size-lg;
+    font-weight: $ff-font-weight-semibold;
+    letter-spacing: -0.015em;
+    color: $ff-fg;
+    margin: 0;
+
+    @include ff-respond-to('sm') {
+      font-size: $ff-font-size-xl;
+    }
+  }
+
+  &__meta {
+    color: $ff-muted;
+    font-size: $ff-font-size-sm;
+    margin: $ff-space-1 0 0 0;
+
+    @include ff-respond-to('sm') {
+      font-size: $ff-font-size-base;
+    }
+  }
+}

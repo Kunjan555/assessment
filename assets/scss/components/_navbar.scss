@@ -1,0 +1,131 @@
+// =========================================
+// NAVBAR
+// Navigation bar component
+// =========================================
+
+.ff-navbar {
+  background: rgba(255, 255, 255, 0.93) !important;
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid $ff-border;
+  padding: $ff-space-3 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: $ff-z-fixed;
+  transition: background-color $ff-transition-base $ff-transition-ease,
+              box-shadow $ff-transition-base $ff-transition-ease;
+
+  &.scrolled {
+    box-shadow: $ff-shadow-sm;
+  }
+
+  .navbar-brand {
+    font-weight: $ff-font-weight-semibold;
+    font-size: $ff-font-size-lg;
+    color: $ff-fg !important;
+    gap: $ff-space-2;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+
+    &:focus-visible {
+      @include ff-focus-ring;
+      border-radius: $ff-radius;
+    }
+  }
+
+  &__logo {
+    width: 32px;
+    height: 32px;
+    background: $ff-primary;
+    border-radius: $ff-radius;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    svg {
+      width: 18px;
+      height: 18px;
+      stroke: white;
+    }
+  }
+
+  .navbar-toggler {
+    border: none;
+    padding: $ff-space-2;
+
+    &:focus {
+      box-shadow: none;
+    }
+
+    &:focus-visible {
+      @include ff-focus-ring;
+    }
+  }
+
+  .nav-link {
+    color: $ff-muted !important;
+    font-weight: $ff-font-weight-medium;
+    padding: $ff-space-2 $ff-space-4 !important;
+    border-radius: $ff-radius;
+    transition: background-color $ff-transition-fast $ff-transition-ease,
+                color $ff-transition-fast $ff-transition-ease;
+
+    &:hover {
+      background: $ff-bg;
+      color: $ff-fg !important;
+    }
+
+    &:focus-visible {
+      @include ff-focus-ring;
+    }
+
+    &.active {
+      color: $ff-primary !important;
+      font-weight: $ff-font-weight-semibold;
+    }
+  }
+
+  &__cta {
+    background: $ff-primary;
+    color: white !important;
+    border-radius: $ff-radius;
+    padding: $ff-space-2 $ff-space-5 !important;
+    font-weight: $ff-font-weight-semibold;
+    font-size: $ff-font-size-sm;
+    transition: background-color $ff-transition-fast $ff-transition-ease;
+
+    &:hover {
+      background: $ff-primary-dark !important;
+    }
+
+    &:focus-visible {
+      @include ff-focus-ring;
+    }
+  }
+}
+
+// ── Accessibility: Skip Navigation ──
+.ff-navbar__skip {
+  @include ff-visually-hidden;
+
+  &:focus {
+    position: absolute;
+    top: $ff-space-4;
+    left: $ff-space-4;
+    z-index: 9999;
+    padding: $ff-space-3 $ff-space-5;
+    background: $ff-primary;
+    color: white;
+    border-radius: $ff-radius;
+    font-weight: $ff-font-weight-semibold;
+
+    // Override visually-hidden
+    width: auto;
+    height: auto;
+    clip: auto;
+    overflow: visible;
+  }
+}

@@ -1,0 +1,217 @@
+// =========================================
+// BUTTONS
+// Button components and variants
+// =========================================
+
+.ff-btn {
+  @include ff-button-reset;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $ff-space-2;
+  padding: $ff-btn-padding-y $ff-btn-padding-x;
+  border-radius: $ff-btn-border-radius;
+  font-family: $ff-font-family;
+  font-size: $ff-font-size-base;
+  font-weight: $ff-font-weight-semibold;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  transition: background-color $ff-transition-fast $ff-transition-ease,
+              color $ff-transition-fast $ff-transition-ease,
+              border-color $ff-transition-fast $ff-transition-ease,
+              transform $ff-transition-fast $ff-transition-ease,
+              box-shadow $ff-transition-fast $ff-transition-ease;
+  user-select: none;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  // ── Primary ──
+  &--primary {
+    background: $ff-primary;
+    color: white;
+    border: 2px solid transparent;
+
+    &:hover:not(:disabled) {
+      background: $ff-primary-dark;
+    }
+
+    &:focus-visible {
+      @include ff-focus-ring;
+    }
+  }
+
+  // ── Secondary ──
+  &--secondary {
+    background: transparent;
+    color: $ff-primary;
+    border: 2px solid $ff-primary;
+
+    &:hover:not(:disabled) {
+      background: $ff-primary-light;
+    }
+
+    &:focus-visible {
+      @include ff-focus-ring;
+    }
+  }
+
+  // ── Outline ──
+  &--outline {
+    background: transparent;
+    color: $ff-fg;
+    border: 2px solid $ff-border;
+
+    &:hover:not(:disabled) {
+      border-color: $ff-primary;
+      color: $ff-primary;
+    }
+
+    &:focus-visible {
+      @include ff-focus-ring;
+    }
+  }
+
+  // ── Ghost ──
+  &--ghost {
+    background: transparent;
+    color: $ff-muted;
+    border: 2px solid transparent;
+
+    &:hover:not(:disabled) {
+      background: $ff-bg;
+      color: $ff-fg;
+    }
+
+    &:focus-visible {
+      @include ff-focus-ring;
+    }
+  }
+
+  // ── Link ──
+  &--link {
+    background: transparent;
+    color: $ff-primary;
+    border: none;
+    padding: 0;
+    text-decoration: underline;
+
+    &:hover:not(:disabled) {
+      color: $ff-primary-dark;
+    }
+
+    &:focus-visible {
+      @include ff-focus-ring;
+    }
+  }
+
+  // ── Sizes ──
+  &--sm {
+    padding: 0.5rem 1rem;
+    font-size: $ff-font-size-sm;
+    height: 36px;
+  }
+
+  &--md {
+    height: $ff-btn-height;
+  }
+
+  &--lg {
+    padding: 0.875rem 2rem;
+    font-size: $ff-font-size-lg;
+    height: 56px;
+  }
+
+  // ── Full Width ──
+  &--full {
+    width: 100%;
+  }
+
+  // ── Icon Only ──
+  &--icon {
+    padding: $ff-space-3;
+    width: $ff-btn-height;
+    height: $ff-btn-height;
+
+    &.ff-btn--sm {
+      width: 36px;
+      height: 36px;
+      padding: $ff-space-2;
+    }
+  }
+}
+
+// ── Button Group ──
+.ff-btn-group {
+  display: inline-flex;
+  gap: $ff-space-2;
+
+  &--attached {
+    gap: 0;
+
+    .ff-btn {
+      border-radius: 0;
+
+      &:first-child {
+        border-top-left-radius: $ff-btn-border-radius;
+        border-bottom-left-radius: $ff-btn-border-radius;
+      }
+
+      &:last-child {
+        border-top-right-radius: $ff-btn-border-radius;
+        border-bottom-right-radius: $ff-btn-border-radius;
+      }
+
+      &:not(:last-child) {
+        border-right-width: 0;
+      }
+    }
+  }
+}
+
+// ── Icon Button (specific styling) ──
+.ff-icon-btn {
+  @include ff-button-reset;
+  @include ff-flex-center;
+  width: 48px;
+  height: 48px;
+  border: 1.5px solid $ff-border;
+  border-radius: $ff-radius;
+  background: transparent;
+  color: $ff-muted;
+  transition: all $ff-transition-fast $ff-transition-ease;
+  flex-shrink: 0;
+
+  &:hover:not(:disabled) {
+    border-color: $ff-primary;
+    background: $ff-primary-light;
+    color: $ff-primary;
+  }
+
+  &:focus-visible {
+    @include ff-focus-ring;
+  }
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  &--sm {
+    width: 36px;
+    height: 36px;
+
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+}

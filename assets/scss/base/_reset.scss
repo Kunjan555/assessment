@@ -1,0 +1,163 @@
+// =========================================
+// RESET & BASE STYLES
+// Normalize and establish baseline
+// =========================================
+
+// ── Box Sizing ──
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+// ── Root ──
+:root {
+  // CSS Custom Properties for runtime theming
+  --ff-primary: #{$ff-primary};
+  --ff-primary-dark: #{$ff-primary-dark};
+  --ff-primary-light: #{$ff-primary-light};
+  --ff-bg: #{$ff-bg};
+  --ff-card: #{$ff-card};
+  --ff-fg: #{$ff-fg};
+  --ff-muted: #{$ff-muted};
+  --ff-border: #{$ff-border};
+  --ff-success: #{$ff-success};
+  --ff-warning: #{$ff-warning};
+  --ff-danger: #{$ff-danger};
+
+  // Smooth scrolling
+  scroll-behavior: smooth;
+}
+
+// ── Body ──
+body {
+  margin: 0;
+  padding: 0;
+  font-family: $ff-font-family;
+  font-size: $ff-font-size-base;
+  line-height: $ff-line-height-normal;
+  color: $ff-fg;
+  background: $ff-bg;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+// ── Headings ──
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-weight: $ff-font-weight-semibold;
+  line-height: $ff-line-height-tight;
+  color: $ff-fg;
+}
+
+h1 { font-size: $ff-font-size-4xl; }
+h2 { font-size: $ff-font-size-3xl; }
+h3 { font-size: $ff-font-size-2xl; }
+h4 { font-size: $ff-font-size-xl; }
+h5 { font-size: $ff-font-size-lg; }
+h6 { font-size: $ff-font-size-md; }
+
+// ── Paragraphs ──
+p {
+  margin: 0 0 $ff-space-4 0;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+// ── Links ──
+a {
+  color: $ff-primary;
+  text-decoration: none;
+  transition: color $ff-transition-fast $ff-transition-ease;
+
+  &:hover {
+    color: $ff-primary-dark;
+  }
+
+  &:focus-visible {
+    @include ff-focus-ring;
+    border-radius: $ff-radius-sm;
+  }
+}
+
+// ── Lists ──
+ul, ol {
+  margin: 0;
+  padding: 0;
+}
+
+li {
+  list-style: none;
+}
+
+// ── Images ──
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+// ── Buttons & Inputs ──
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  margin: 0;
+}
+
+button {
+  cursor: pointer;
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+// ── Remove default focus outline (we'll add custom ones) ──
+*:focus {
+  outline: none;
+}
+
+// ── Add visible focus for keyboard navigation ──
+*:focus-visible {
+  @include ff-focus-ring;
+}
+
+// ── Selection ──
+::selection {
+  background: rgba($ff-primary, 0.2);
+  color: $ff-fg;
+}
+
+// ── Skip Link (Accessibility) ──
+.skip-link {
+  @include ff-visually-hidden;
+
+  &:focus {
+    position: fixed;
+    top: $ff-space-4;
+    left: $ff-space-4;
+    z-index: 9999;
+    padding: $ff-space-3 $ff-space-5;
+    background: $ff-primary;
+    color: white;
+    border-radius: $ff-radius;
+    font-weight: $ff-font-weight-semibold;
+    text-decoration: none;
+    box-shadow: $ff-shadow-lg;
+
+    // Make it visible
+    width: auto;
+    height: auto;
+    clip: auto;
+    overflow: visible;
+    white-space: normal;
+  }
+}

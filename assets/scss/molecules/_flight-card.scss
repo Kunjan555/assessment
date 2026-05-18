@@ -1,0 +1,172 @@
+// =========================================
+// FLIGHT CARD
+// Complex card molecule for flight results
+// =========================================
+
+.ff-flight-card {
+  background: $ff-card;
+  border: 1px solid $ff-border;
+  border-radius: $ff-radius-lg;
+  padding: $ff-space-4;
+  transition: box-shadow $ff-transition-base $ff-transition-ease,
+              border-color $ff-transition-base $ff-transition-ease;
+  position: relative;
+
+  &:hover {
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.09);
+    border-color: lighten($ff-primary, 40%);
+  }
+
+  &--best {
+    border-color: $ff-primary;
+    border-width: 2px;
+  }
+
+  &__badge {
+    position: absolute;
+    top: -1px;
+    left: $ff-space-4;
+    background: $ff-primary;
+    color: white;
+    font-size: $ff-font-size-xs;
+    font-weight: $ff-font-weight-semibold;
+    padding: $ff-space-1 $ff-space-3;
+    border-radius: 0 0 $ff-radius $ff-radius;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  &__time {
+    font-size: $ff-font-size-2xl;
+    font-weight: $ff-font-weight-semibold;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: $ff-fg;
+
+    @include ff-respond-to('sm') {
+      font-size: $ff-font-size-3xl;
+    }
+  }
+
+  &__code {
+    font-size: $ff-font-size-sm;
+    color: $ff-muted;
+    font-weight: $ff-font-weight-medium;
+    margin-top: $ff-space-1;
+  }
+
+  &__city {
+    font-size: $ff-font-size-sm;
+    color: $ff-muted;
+    margin-top: $ff-space-1;
+  }
+
+  &__price {
+    font-size: $ff-font-size-2xl;
+    font-weight: $ff-font-weight-semibold;
+    letter-spacing: -0.02em;
+    color: $ff-fg;
+
+    @include ff-respond-to('sm') {
+      font-size: $ff-font-size-3xl;
+    }
+  }
+
+  &__price-sub {
+    font-size: $ff-font-size-sm;
+    color: $ff-muted;
+    margin-top: $ff-space-1;
+  }
+
+  &__amenity {
+    width: 18px;
+    height: 18px;
+    color: $ff-muted;
+
+    &:hover {
+      color: $ff-primary;
+    }
+  }
+
+  &__divider {
+    border-top: 1px solid $ff-border;
+    margin: $ff-space-3 0;
+
+    @include ff-respond-to('md') {
+      border-top: none;
+      border-left: 1px solid $ff-border;
+      margin: 0;
+      padding-left: $ff-space-5;
+      height: auto;
+    }
+  }
+}
+
+// ── Route Line (visual path between airports) ──
+.ff-route-line {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $ff-space-1;
+  padding: 0 $ff-space-2;
+
+  &__dur {
+    font-size: $ff-font-size-sm;
+    color: $ff-muted;
+    font-weight: $ff-font-weight-medium;
+  }
+
+  &__bar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    position: relative;
+
+    &::before,
+    &::after {
+      content: '';
+      flex: 1;
+      height: 2px;
+      background: $ff-border;
+    }
+  }
+
+  &__plane {
+    width: 18px;
+    height: 18px;
+    color: $ff-muted;
+    transform: rotate(90deg);
+    flex-shrink: 0;
+    margin: 0 $ff-space-1;
+  }
+
+  &__stops {
+    font-size: $ff-font-size-sm;
+  }
+}
+
+// ── Flight Status Badges ──
+.ff-badge {
+  &--nonstop {
+    color: $ff-success;
+    font-weight: $ff-font-weight-medium;
+  }
+
+  &--stop {
+    color: $ff-warning;
+    font-weight: $ff-font-weight-medium;
+  }
+}
+
+// ── Select Button (inside card) ──
+.ff-select-btn {
+  @extend .ff-btn;
+  @extend .ff-btn--primary;
+  padding: $ff-space-2 $ff-space-6;
+  white-space: nowrap;
+  margin-top: $ff-space-2;
+
+  @include ff-respond-to('md') {
+    margin-top: 0;
+  }
+}

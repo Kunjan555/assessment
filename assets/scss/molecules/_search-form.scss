@@ -1,0 +1,124 @@
+// =========================================
+// SEARCH FORM
+// Complex search form molecule
+// =========================================
+
+.ff-search-card {
+  @include ff-card;
+  padding: $ff-space-5;
+
+  @include ff-respond-to('sm') {
+    padding: $ff-space-6;
+  }
+
+  @include ff-respond-to('md') {
+    padding: $ff-card-padding-md;
+  }
+}
+
+// ── Trip Type Tabs ──
+.ff-tabs {
+  display: inline-flex;
+  gap: 3px;
+  background: $ff-bg;
+  border-radius: 9px;
+  padding: 4px;
+  margin-bottom: $ff-space-4;
+
+  &__btn {
+    @include ff-button-reset;
+    border-radius: 7px;
+    background: transparent;
+    font-size: $ff-font-size-sm;
+    font-weight: $ff-font-weight-medium;
+    color: $ff-muted;
+    padding: $ff-space-2 $ff-space-4;
+    transition: all $ff-transition-fast $ff-transition-ease;
+
+    &.active {
+      background: $ff-card;
+      color: $ff-fg;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    &:hover:not(.active) {
+      color: $ff-fg;
+    }
+
+    &:focus-visible {
+      @include ff-focus-ring;
+    }
+  }
+}
+
+// ── Swap Button ──
+.ff-swap {
+  @extend .ff-icon-btn;
+  align-self: flex-end;
+  transition: transform $ff-transition-base $ff-transition-ease;
+
+  &.rotating {
+    transform: rotate(180deg);
+  }
+}
+
+// ── Search Button ──
+.ff-search-btn {
+  @extend .ff-btn;
+  @extend .ff-btn--primary;
+  @extend .ff-btn--lg;
+  @extend .ff-btn--full;
+  margin-top: $ff-space-4;
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .spinner-border {
+    width: 16px;
+    height: 16px;
+    border-width: 2px;
+  }
+}
+
+// ── Route Section ──
+.ff-route-row {
+  display: grid;
+  gap: $ff-space-2;
+  align-items: end;
+  margin-bottom: $ff-space-2;
+
+  grid-template-columns: 1fr;
+
+  @include ff-respond-to('sm') {
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  .ff-swap {
+    display: none;
+
+    @include ff-respond-to('sm') {
+      display: flex;
+    }
+  }
+}
+
+// ── Details Row (dates + passengers) ──
+.ff-details-row {
+  display: grid;
+  gap: $ff-space-2;
+  margin-bottom: $ff-space-4;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  @include ff-respond-to('md') {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  &--oneway {
+    @include ff-respond-to('md') {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+}
